@@ -42,3 +42,11 @@ python -m fraudgraph.model --seed 42
 ```
 
 The report in `output/baseline.json` contains the feature order, training-only scaler, coefficients and train/validation log losses. A logistic classifier learns from the first 60% of the chronologically ordered stream, validates on the next 20% and reserves the last 20% for evaluation. No anomaly label or future graph edge is included in the features. See [model design](docs/model.md).
+
+## Held-out evaluation
+
+```bash
+python -m fraudgraph.evaluate --seed 42
+```
+
+Inspect `output/evaluation.json` for validation-selected F1 threshold, test confusion matrix, precision/recall/F1, tie-aware ROC AUC and average precision, Brier score and five calibration bins. Undefined ranking metrics on one-class sets are reported as null. Results are synthetic only. See [evaluation methodology](docs/evaluation.md).
