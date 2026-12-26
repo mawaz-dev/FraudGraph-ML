@@ -34,3 +34,11 @@ print(dict(zip(FEATURES, extract(generate(20))[-1].values)))
 ```
 
 Each row combines the current transaction amount with prior directed graph degrees, recurring/reverse edges, shared neighbors, recent 60-minute activity and relative amounts. The current transaction updates the graph **after** feature extraction. See [feature design](docs/graph-features.md).
+
+## Machine learning baseline
+
+```bash
+python -m fraudgraph.model --seed 42
+```
+
+The report in `output/baseline.json` contains the feature order, training-only scaler, coefficients and train/validation log losses. A logistic classifier learns from the first 60% of the chronologically ordered stream, validates on the next 20% and reserves the last 20% for evaluation. No anomaly label or future graph edge is included in the features. See [model design](docs/model.md).
