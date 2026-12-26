@@ -50,3 +50,11 @@ python -m fraudgraph.evaluate --seed 42
 ```
 
 Inspect `output/evaluation.json` for validation-selected F1 threshold, test confusion matrix, precision/recall/F1, tie-aware ROC AUC and average precision, Brier score and five calibration bins. Undefined ranking metrics on one-class sets are reported as null. Results are synthetic only. See [evaluation methodology](docs/evaluation.md).
+
+## Explain synthetic cases
+
+```bash
+python -m fraudgraph.casebook --seed 42
+```
+
+The ranked held-out cases in `output/casebook.json` include transaction context, model score, validation-threshold flag, exact additive logit contributions and up to eight earlier incident edges. Synthetic labels are included only for comparison, never as explanatory inputs. See [interpretation notes](docs/casebook.md).
