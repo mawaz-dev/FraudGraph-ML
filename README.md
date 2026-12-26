@@ -58,3 +58,21 @@ python -m fraudgraph.casebook --seed 42
 ```
 
 The ranked held-out cases in `output/casebook.json` include transaction context, model score, validation-threshold flag, exact additive logit contributions and up to eight earlier incident edges. Synthetic labels are included only for comparison, never as explanatory inputs. See [interpretation notes](docs/casebook.md).
+
+## Interactive local dashboard
+
+```bash
+python -m fraudgraph.web
+```
+
+Open http://127.0.0.1:8000 in a browser. Search synthetic transaction/account IDs, toggle flagged-only filtering, select a ranked case, inspect its current/prior directed network and read signed logit contributions. The server binds only to loopback, serves generated synthetic data read-only and loads no external scripts.
+
+Browser interaction checks and real screenshot/video capture are available from the GitHub Actions **dashboard-walkthrough** artifact. To reproduce locally, install Playwright and Chromium:
+
+```bash
+python -m pip install playwright==1.51.0
+python -m playwright install chromium
+python -m fraudgraph.demo.browser
+```
+
+Captures appear in `output/browser/`. See [dashboard guide](docs/dashboard.md).

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FraudGraph-ML | Research dashboard</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div><p class="eyebrow">TRANSACTION GRAPH RESEARCH</p><h1>FraudGraph<span> ML</span></h1></div><p class="notice">Synthetic data only · Not a fraud determination</p></header>
+<main>
+<section class="metrics" aria-label="Held-out evaluation">
+<div><p>Held-out transactions</p><strong id="total">—</strong></div><div><p>Flagged cases</p><strong id="flagged">—</strong></div><div><p>Validation threshold</p><strong id="threshold">—</strong></div><div><p>Test F1</p><strong id="f1">—</strong></div>
+</section>
+<div class="layout">
+<section class="panel queue"><h2>Case queue</h2><p class="sub">Ranked by synthetic model score</p>
+<label for="search">Search transaction or account</label><input id="search" placeholder="e.g. A0001">
+<label class="toggle"><input id="flags" type="checkbox"> Flagged cases only</label>
+<p id="count" role="status"></p><div id="cases" class="case-list"></div></section>
+<section class="panel detail" aria-live="polite"><div class="heading"><div><p class="eyebrow">SELECTED TRANSACTION</p><h2 id="case-title">Loading…</h2><p id="case-meta" class="sub"></p></div><strong id="case-score" class="score"></strong></div>
+<div class="graph-panel"><h3>Prior incident edges</h3><p class="sub">Orange edge = selected transfer · Grey edges = earlier transfers</p><svg id="graph" role="img" aria-label="Selected transaction and prior incident network" viewBox="0 0 640 370"></svg></div>
+<h3>Exact logit contributions</h3><p class="sub">Positive factors increase the model logit; negative factors decrease it.</p><div id="factors"></div><p id="audit" class="sub"></p>
+</section>
+</div>
+<p id="error" role="alert"></p>
+</main>
+</body></html>

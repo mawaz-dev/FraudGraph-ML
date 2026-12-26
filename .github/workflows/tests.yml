@@ -18,3 +18,29 @@ jobs:
       - run: python -m fraudgraph.model --seed 42
       - run: python -m fraudgraph.evaluate --seed 42
       - run: python -m fraudgraph.casebook --seed 42
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: python -m fraudgraph.demo.browser
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path('output/browser/dashboard.png')
+          assert p.read_bytes().startswith(b'\x89PNG\r\n\x1a\n')
+          videos = list(p.parent.glob('*.webm'))
+          assert len(videos) == 1 and videos[0].stat().st_size > 1000
+          PY
+          ffmpeg -v error -i output/browser/*.webm -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-walkthrough
+          path: output/browser/
+          if-no-files-found: error
