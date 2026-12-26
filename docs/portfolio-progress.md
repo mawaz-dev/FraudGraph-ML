@@ -7,3 +7,4 @@
 | 03 | Chronological logistic model, training-only scaling and baseline report |
 | 04 | Validation-only threshold, held-out ranking metrics and calibration |
 | 05 | Exact local explanations and causal synthetic transaction casebook |
+| 06 | Loopback investigation dashboard, HTTP tests and browser walkthrough workflow |
