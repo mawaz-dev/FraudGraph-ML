@@ -24,3 +24,13 @@ The generator writes `output/transactions.csv`. Each transaction has a unique sy
 - Robustness, deployment and release auditing
 
 See [data contract](docs/data-contract.md) and [progress](docs/portfolio-progress.md). Synthetic effects are intentionally illustrative and may not transfer to real-world financial activity.
+
+## Graph features
+
+```python
+from fraudgraph.data import generate
+from fraudgraph.graph import FEATURES, extract
+print(dict(zip(FEATURES, extract(generate(20))[-1].values)))
+```
+
+Each row combines the current transaction amount with prior directed graph degrees, recurring/reverse edges, shared neighbors, recent 60-minute activity and relative amounts. The current transaction updates the graph **after** feature extraction. See [feature design](docs/graph-features.md).
