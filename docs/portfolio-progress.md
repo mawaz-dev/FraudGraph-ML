@@ -8,3 +8,4 @@
 | 04 | Validation-only threshold, held-out ranking metrics and calibration |
 | 05 | Exact local explanations and causal synthetic transaction casebook |
 | 06 | Loopback investigation dashboard, HTTP tests and browser walkthrough workflow |
+| 07 | Strict SQLite transaction archive, idempotent import and integrity replay |
