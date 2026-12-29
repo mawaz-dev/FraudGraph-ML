@@ -124,3 +124,22 @@ python -m fraudgraph.study --seed 42 --seed 43 --seed 44 --count 600
 Compare amount-only and causal graph logistic models using the same held-out
 transactions and separately tuned validation thresholds. The report includes
 source hashes, per-seed measures and paired differences. [Research method](docs/study.md).
+
+## Patch 12 — Reproducible evidence bundle
+
+```sh
+python -m fraudgraph.bundle output/archive.sqlite output/evidence
+python -m fraudgraph.bundle output/archive.sqlite output/evidence --verify
+```
+
+Export the synthetic held-out casebook and historical community summaries
+with an independent source-integrity replay and per-file hashes. See the
+[evidence guide](docs/evidence.md) for reproducibility and integrity limits.
+
+### Actual dashboard previews
+
+![Synthetic investigation dashboard](docs/media/dashboard.png)
+
+![Historical community explorer](docs/media/communities.png)
+
+[Mobile view](docs/media/communities-mobile.png) · [Short browser demo (WebM)](docs/media/dashboard-demo.webm) · [Capture provenance](docs/media/capture.md)

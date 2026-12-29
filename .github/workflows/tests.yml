@@ -24,6 +24,10 @@ jobs:
       - run: python -m fraudgraph.study --seed 42 --seed 43 --seed 44 --count 600
       - run: python -m fraudgraph.study --seed 42 --seed 43 --seed 44 --count 600 --output output/study-replay.json
       - run: cmp output/study.json output/study-replay.json
+      - run: python -m fraudgraph.bundle output/archive.sqlite output/evidence
+      - run: python -m fraudgraph.bundle output/archive.sqlite output/evidence --verify
+      - run: python -m fraudgraph.bundle output/archive.sqlite output/evidence-replay
+      - run: diff -r output/evidence output/evidence-replay
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
