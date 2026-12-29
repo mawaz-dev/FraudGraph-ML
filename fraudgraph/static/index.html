@@ -18,6 +18,17 @@
 <h3>Exact logit contributions</h3><p class="sub">Positive factors increase the model logit; negative factors decrease it.</p><div id="factors"></div><p id="audit" class="sub"></p>
 </section>
 </div>
+<section class="panel communities" aria-labelledby="community-title">
+<div class="heading"><div><h2 id="community-title">Historical graph communities</h2><p class="sub">Mutual directed reachability, not evidence of fraud.</p></div></div>
+<form id="community-form"><label>Cutoff minute<input id="cutoff" type="number" min="0" step="1" required></label>
+<label>Window minutes<input id="window" type="number" min="1" max="10080" value="1440" step="1" required></label>
+<button type="submit" id="community-apply" disabled>Explore window</button></form>
+<p id="community-status" role="status" class="sub">Loading source…</p>
+<div id="community-results" hidden>
+<div class="community-metrics"><div><span>Window transactions</span><strong id="window-count"></strong></div><div><span>Observed accounts</span><strong id="account-count"></strong></div><div><span>Multi-account groups</span><strong id="group-count"></strong></div></div>
+<div class="table-scroll" tabindex="0" aria-label="Community summary table"><table><thead><tr><th>Accounts</th><th>Transactions</th><th>Internal amount</th><th>Directed edges</th><th>Density</th><th>Members</th></tr></thead><tbody id="community-rows"></tbody></table></div>
+<p class="sub" id="source-hash"></p>
+</div></section>
 <p id="error" role="alert"></p>
 </main>
 </body></html>
