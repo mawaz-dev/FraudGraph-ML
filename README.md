@@ -87,3 +87,12 @@ python -m fraudgraph.storage output/archive.sqlite --verify
 ```
 
 [Storage guide](docs/storage.md) explains validated CSV import and integrity limits.
+
+## Patch 08 — Historical graph communities
+
+```sh
+python -m fraudgraph.communities --database output/archive.sqlite --window 1440
+```
+
+Explore mutually reachable account groups in a bounded historical window,
+with directed-edge density and internal transaction totals. [Method and limitations](docs/communities.md).

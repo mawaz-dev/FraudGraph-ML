@@ -20,6 +20,7 @@ jobs:
       - run: python -m fraudgraph.casebook --seed 42
       - run: python -m fraudgraph.storage output/archive.sqlite --csv output/transactions.csv
       - run: python -m fraudgraph.storage output/archive.sqlite --verify
+      - run: python -m fraudgraph.communities --database output/archive.sqlite --window 1440
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
