@@ -114,3 +114,13 @@ While the local app is running, scroll to **Historical graph communities**.
 Choose the cutoff minute and window length, compare internal transaction
 counts and density, and expand a group's member IDs. The display handles
 empty windows and adapts to narrow screens. [Dashboard guide](docs/dashboard.md).
+
+## Patch 11 — Matched multi-seed graph feature ablation
+
+```sh
+python -m fraudgraph.study --seed 42 --seed 43 --seed 44 --count 600
+```
+
+Compare amount-only and causal graph logistic models using the same held-out
+transactions and separately tuned validation thresholds. The report includes
+source hashes, per-seed measures and paired differences. [Research method](docs/study.md).

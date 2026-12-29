@@ -21,6 +21,9 @@ jobs:
       - run: python -m fraudgraph.storage output/archive.sqlite --csv output/transactions.csv
       - run: python -m fraudgraph.storage output/archive.sqlite --verify
       - run: python -m fraudgraph.communities --database output/archive.sqlite --window 1440
+      - run: python -m fraudgraph.study --seed 42 --seed 43 --seed 44 --count 600
+      - run: python -m fraudgraph.study --seed 42 --seed 43 --seed 44 --count 600 --output output/study-replay.json
+      - run: cmp output/study.json output/study-replay.json
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
