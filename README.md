@@ -96,3 +96,14 @@ python -m fraudgraph.communities --database output/archive.sqlite --window 1440
 
 Explore mutually reachable account groups in a bounded historical window,
 with directed-edge density and internal transaction totals. [Method and limitations](docs/communities.md).
+
+## Patch 09 — Archive-backed research API
+
+```sh
+python -m fraudgraph.web --database output/archive.sqlite
+curl http://127.0.0.1:8000/api/source
+curl 'http://127.0.0.1:8000/api/communities?window=1440'
+```
+
+The server verifies the optional synthetic archive at startup and returns
+read-only casebook, source and graph-community endpoints. [API guide](docs/api.md).
