@@ -11,3 +11,4 @@
 | 07 | Strict SQLite transaction archive, idempotent import and integrity replay |
 | 08 | Historical strongly connected components and label-free graph summaries |
 | 09 | Read-only archive-backed API, bounded community parameters and HTTP parity |
+| 10 | Interactive historical community explorer and desktop/mobile browser verification |

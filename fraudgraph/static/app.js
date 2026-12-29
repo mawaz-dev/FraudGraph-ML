@@ -41,3 +41,37 @@ function filter(){
 }
 async function start(){try{const r=await fetch("/api/cases");if(!r.ok)throw Error("Data unavailable");report=await r.json();$("total").textContent=report.cases.length;$("flagged").textContent=report.cases.filter(c=>c.flagged).length;$("threshold").textContent=pct(report.threshold);$("f1").textContent=report.evaluation.test.f1.toFixed(3);$("search").addEventListener("input",filter);$("flags").addEventListener("change",filter);filter();}catch(e){$("error").textContent="Could not load the synthetic casebook.";}}
 start();
+
+let communityRequest, source;
+async function explore(){
+  if(!source)return;
+  const form=$("community-form");
+  if(!form.reportValidity())return;
+  communityRequest?.abort();
+  const controller=new AbortController();communityRequest=controller;
+  $("community-apply").disabled=true;$("community-status").textContent="Loading selected historical window…";
+  $("community-results").hidden=true;
+  try{
+    const query=new URLSearchParams({cutoff:$("cutoff").value,window:$("window").value});
+    const response=await fetch("/api/communities?"+query,{signal:controller.signal});
+    if(!response.ok)throw Error("Request rejected");
+    const data=await response.json();
+    if(communityRequest!==controller)return;
+    $("window-count").textContent=data.window_transaction_count;
+    $("account-count").textContent=data.account_count;
+    $("group-count").textContent=data.communities.length;
+    const rows=$("community-rows");rows.replaceChildren();
+    for(const group of data.communities){
+      const tr=element("tr");
+      for(const v of [group.account_count,group.transactions,money(group.amount_cents),group.distinct_directed_edges,pct(group.density)])tr.append(element("td",v));
+      const td=element("td"),details=element("details");details.append(element("summary","View "+group.account_count+" IDs"),element("p",group.members.join(", "),"member-list"));td.append(details);tr.append(td);rows.append(tr);
+    }
+    if(!data.communities.length){const td=element("td","No multi-account groups in this window.");td.colSpan=6;const tr=element("tr");tr.append(td);rows.append(tr);}
+    $("community-status").textContent="Window ("+(data.cutoff_minute-data.window_minutes)+", "+data.cutoff_minute+"] · "+data.communities.length+" groups";
+    $("source-hash").textContent="Verified synthetic "+source.source+" · SHA-256 "+source.sha256;
+    $("community-results").hidden=false;
+  }catch(e){if(e.name!=="AbortError"&&communityRequest===controller)$("community-status").textContent="Unable to load historical window.";}
+  finally{if(communityRequest===controller)$("community-apply").disabled=false;}
+}
+$("community-form").addEventListener("submit",e=>{e.preventDefault();explore();});
+(async()=>{try{const response=await fetch("/api/source");if(!response.ok)throw Error();source=await response.json();$("cutoff").max=source.last_minute;$("cutoff").value=source.last_minute;await explore();}catch(e){$("community-status").textContent="Unable to load source.";}})();

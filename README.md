@@ -107,3 +107,10 @@ curl 'http://127.0.0.1:8000/api/communities?window=1440'
 
 The server verifies the optional synthetic archive at startup and returns
 read-only casebook, source and graph-community endpoints. [API guide](docs/api.md).
+
+## Patch 10 — Historical community dashboard
+
+While the local app is running, scroll to **Historical graph communities**.
+Choose the cutoff minute and window length, compare internal transaction
+counts and density, and expand a group's member IDs. The display handles
+empty windows and adapts to narrow screens. [Dashboard guide](docs/dashboard.md).
