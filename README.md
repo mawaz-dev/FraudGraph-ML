@@ -76,3 +76,14 @@ python -m fraudgraph.demo.browser
 ```
 
 Captures appear in `output/browser/`. See [dashboard guide](docs/dashboard.md).
+
+## Patch 07 — Validated SQLite transaction archive
+
+Create an immutable synthetic snapshot and replay it through the strict schema:
+
+```sh
+python -m fraudgraph.storage output/archive.sqlite
+python -m fraudgraph.storage output/archive.sqlite --verify
+```
+
+[Storage guide](docs/storage.md) explains validated CSV import and integrity limits.
