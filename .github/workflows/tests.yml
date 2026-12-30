@@ -29,6 +29,7 @@ jobs:
       - run: python -m fraudgraph.bundle output/archive.sqlite output/evidence-replay
       - run: diff -r output/evidence output/evidence-replay
       - run: python -m fraudgraph.drift --seed 42 --windows 4
+      - run: python -m fraudgraph.artifact --seed 42
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 10

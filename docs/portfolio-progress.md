@@ -15,3 +15,4 @@
 | 11 | Matched multi-seed graph feature ablation and reproducible research metrics |
 | 12 | Independently replayable evidence bundle, verified dashboard media and integration tests |
 | 13 | Frozen-reference temporal drift diagnostics and held-out window evaluation |
+| 14 | Strict versioned model artifact with prefix provenance and round-trip validation |
