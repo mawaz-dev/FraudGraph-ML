@@ -13,3 +13,4 @@
 | 09 | Read-only archive-backed API, bounded community parameters and HTTP parity |
 | 10 | Interactive historical community explorer and desktop/mobile browser verification |
 | 11 | Matched multi-seed graph feature ablation and reproducible research metrics |
+| 12 | Independently replayable evidence bundle, verified dashboard media and integration tests |
