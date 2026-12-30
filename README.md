@@ -143,3 +143,13 @@ with an independent source-integrity replay and per-file hashes. See the
 ![Historical community explorer](docs/media/communities.png)
 
 [Mobile view](docs/media/communities-mobile.png) · [Short browser demo (WebM)](docs/media/dashboard-demo.webm) · [Capture provenance](docs/media/capture.md)
+
+## Patch 13 — Temporal robustness diagnostics
+
+```sh
+python -m fraudgraph.drift --windows 4 --bins 5
+```
+
+Compare held-out chronological windows with training-only feature and score
+distributions, fixed validation thresholds, and outcome metrics. See
+[drift methodology](docs/drift.md).
