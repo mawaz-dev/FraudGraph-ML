@@ -16,3 +16,4 @@
 | 12 | Independently replayable evidence bundle, verified dashboard media and integration tests |
 | 13 | Frozen-reference temporal drift diagnostics and held-out window evaluation |
 | 14 | Strict versioned model artifact with prefix provenance and round-trip validation |
+| 15 | Causal frozen-model inference replay, evaluation parity, and exact report verification |

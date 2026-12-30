@@ -163,3 +163,14 @@ python -m fraudgraph.artifact --seed 42
 Export a versioned, strictly validated JSON model with the causal feature
 contract, training-only scaler, validation threshold, and training/validation
 prefix fingerprint. See [artifact format](docs/artifact.md).
+
+## Patch 15 — Verified offline inference replay
+
+```sh
+python -m fraudgraph.replay output/model-artifact.json --seed 42
+python -m fraudgraph.replay output/model-artifact.json --seed 42 --verify
+```
+
+Reconstruct the verified history without retraining, score only subsequent
+synthetic transactions, and independently reproduce the analysis report.
+See [replay guide](docs/replay.md).

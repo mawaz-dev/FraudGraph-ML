@@ -30,6 +30,8 @@ jobs:
       - run: diff -r output/evidence output/evidence-replay
       - run: python -m fraudgraph.drift --seed 42 --windows 4
       - run: python -m fraudgraph.artifact --seed 42
+      - run: python -m fraudgraph.replay output/model-artifact.json --seed 42
+      - run: python -m fraudgraph.replay output/model-artifact.json --seed 42 --verify
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
