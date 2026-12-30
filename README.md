@@ -153,3 +153,13 @@ python -m fraudgraph.drift --windows 4 --bins 5
 Compare held-out chronological windows with training-only feature and score
 distributions, fixed validation thresholds, and outcome metrics. See
 [drift methodology](docs/drift.md).
+
+## Patch 14 — Frozen model artifact
+
+```sh
+python -m fraudgraph.artifact --seed 42
+```
+
+Export a versioned, strictly validated JSON model with the causal feature
+contract, training-only scaler, validation threshold, and training/validation
+prefix fingerprint. See [artifact format](docs/artifact.md).
